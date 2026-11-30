@@ -1,0 +1,217 @@
+body {
+    background: red !important;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+}
+
+
+/* HOME PAGE */
+
+.home-body {
+    min-height: 100vh;
+    overflow: hidden;
+    background: linear-gradient(
+        135deg,
+        #6a11cb,
+        #2575fc
+    );
+    position: relative;
+}
+
+
+/* Background circles */
+
+.color-circle {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.35;
+    filter: blur(2px);
+}
+
+.circle-one {
+    width: 300px;
+    height: 300px;
+    background: #ff4ecd;
+    top: -100px;
+    left: -80px;
+}
+
+.circle-two {
+    width: 350px;
+    height: 350px;
+    background: #00e5ff;
+    right: -100px;
+    bottom: -120px;
+}
+
+.circle-three {
+    width: 180px;
+    height: 180px;
+    background: #ffd600;
+    right: 15%;
+    top: 10%;
+}
+
+
+/* Main content */
+
+.home-content {
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+
+    position: relative;
+    z-index: 2;
+}
+
+
+/* Logo */
+
+.logo-box {
+    width: 80px;
+    height: 80px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 22px;
+
+    background: rgba(255, 255, 255, 0.2);
+
+    border: 2px solid rgba(255, 255, 255, 0.4);
+
+    color: white;
+
+    font-size: 25px;
+    font-weight: bold;
+
+    margin-bottom: 25px;
+
+    backdrop-filter: blur(10px);
+}
+
+
+/* Title */
+
+.home-content h1 {
+    color: white;
+
+    font-size: 48px;
+
+    font-weight: 700;
+
+    margin-bottom: 10px;
+}
+
+
+/* Subtitle */
+
+.home-content p {
+    color: rgba(255, 255, 255, 0.85);
+
+    font-size: 19px;
+
+    margin-bottom: 30px;
+}
+
+
+/* Buttons */
+
+.home-buttons {
+    display: flex;
+    gap: 15px;
+}
+
+
+.btn-login,
+.btn-register {
+    width: 140px;
+
+    padding: 12px 20px;
+
+    border-radius: 30px;
+
+    font-weight: 600;
+
+    transition: 0.3s;
+}
+
+
+.btn-login {
+    background: white;
+    color: #5b21b6;
+}
+
+
+.btn-register {
+    background: #ff4ecd;
+    color: white;
+}
+
+
+.btn-login:hover,
+.btn-register:hover {
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+
+/* Admin */
+
+.admin-link {
+    margin-top: 25px;
+
+    color: white;
+
+    text-decoration: none;
+
+    font-size: 14px;
+
+    opacity: 0.8;
+}
+
+
+.admin-link:hover {
+    opacity: 1;
+
+    text-decoration: underline;
+}
+
+
+/* Mobile */
+
+@media (max-width: 576px) {
+
+    .home-content h1 {
+        font-size: 34px;
+    }
+
+    .home-content p {
+        font-size: 16px;
+    }
+
+    .home-buttons {
+        flex-direction: column;
+    }
+
+    .btn-login,
+    .btn-register {
+        width: 180px;
+    }
+}

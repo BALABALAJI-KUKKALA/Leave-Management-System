@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Student Dashboard</title>
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+
+    <style>
+
+        body {
+            margin: 0;
+            background: #f5f7ff;
+            font-family: Arial, sans-serif;
+        }
+
+        .navbar {
+            background: linear-gradient(
+                135deg,
+                #6a11cb,
+                #2575fc
+            );
+        }
+
+        .navbar-brand {
+            color: white !important;
+            font-weight: 700;
+        }
+
+        .nav-link {
+            color: white !important;
+        }
+
+        .dashboard-container {
+            padding: 35px 15px;
+        }
+
+        .welcome-card {
+            background: linear-gradient(
+                135deg,
+                #6a11cb,
+                #2575fc
+            );
+
+            color: white;
+
+            border-radius: 20px;
+
+            padding: 30px;
+
+            margin-bottom: 25px;
+
+            box-shadow:
+                0 10px 30px rgba(37, 117, 252, 0.2);
+        }
+
+        .profile-card,
+        .info-card,
+        .leave-card {
+            background: white;
+
+            border: none;
+
+            border-radius: 18px;
+
+            padding: 25px;
+
+            height: 100%;
+
+            box-shadow:
+                0 5px 20px rgba(0, 0, 0, 0.06);
+        }
+
+        .profile-image {
+            width: 110px;
+            height: 110px;
+
+            object-fit: cover;
+
+            border-radius: 50%;
+
+            border: 4px solid #6a11cb;
+        }
+
+        .profile-placeholder {
+            width: 110px;
+            height: 110px;
+
+            border-radius: 50%;
+
+            background: linear-gradient(
+                135deg,
+                #6a11cb,
+                #2575fc
+            );
+
+            color: white;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            font-size: 35px;
+            font-weight: bold;
+
+            margin: auto;
+        }
+
+        .balance-card {
+            border-radius: 15px;
+
+            padding: 20px;
+
+            color: white;
+
+            height: 100%;
+        }
+
+        .total {
+            background: linear-gradient(
+                135deg,
+                #667eea,
+                #764ba2
+            );
+        }
+
+        .approved {
+            background: linear-gradient(
+                135deg,
+                #11998e,
+                #38ef7d
+            );
+        }
+
+        .remaining {
+            background: linear-gradient(
+                135deg,
+                #ff512f,
+                #f09819
+            );
+        }
+
+        .balance-number {
+            font-size: 32px;
+
+            font-weight: 700;
+        }
+
+        .action-btn {
+            border-radius: 10px;
+
+            padding: 12px;
+
+            font-weight: 600;
+        }
+
+        .btn-purple {
+            background: #6a11cb;
+
+            color: white;
+
+            border: none;
+        }
+
+        .btn-purple:hover {
+            background: #5310a0;
+
+            color: white;
+        }
+
+        .info-label {
+            color: #777;
+
+            font-size: 14px;
+
+            margin-bottom: 3px;
+        }
+
+        .info-value {
+            font-weight: 600;
+
+            margin-bottom: 15px;
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+<nav class="navbar navbar-expand-lg">
+
+    <div class="container">
+
+        <a class="navbar-brand"
+           href="/dashboard/">
+
+            Leave Management
+
+        </a>
+
+        <div>
+
+            <a href="/change-password/"
+               class="btn btn-light btn-sm me-2">
+
+                Change Password
+
+            </a>
+
+            <a href="/logout/"
+               class="btn btn-outline-light btn-sm">
+
+                Logout
+
+            </a>
+
+        </div>
+
+    </div>
+
+</nav>
+
+
+<div class="container dashboard-container">
+
+
+    <!-- Welcome -->
+
+    <div class="welcome-card">
+
+        <h2>
+            Welcome, {{ user.first_name }} {{ user.last_name }}
+        </h2>
+
+        <p class="mb-0">
+            Manage your profile and leave requests
+            from one place.
+        </p>
+
+    </div>
+
+
+    <div class="row g-4">
+
+
+        <!-- Profile -->
+
+        <div class="col-lg-4">
+
+            <div class="profile-card text-center">
+
+                {% if profile.profile_picture %}
+
+                    <img
+                        src="{{ profile.profile_picture.url }}"
+                        class="profile-image mb-3">
+
+                {% else %}
+
+                    <div class="profile-placeholder mb-3">
+
+                        {{ user.first_name|first }}
+
+                    </div>
+
+                {% endif %}
+
+
+                <h4>
+                    {{ user.first_name }}
+                    {{ user.last_name }}
+                </h4>
+
+                <p class="text-muted">
+                    Student
+                </p>
+
+
+                <hr>
+
+
+                <div class="text-start">
+
+                    <div class="info-label">
+                        Username
+                    </div>
+
+                    <div class="info-value">
+                        {{ user.username }}
+                    </div>
+
+
+                    <div class="info-label">
+                        Email
+                    </div>
+
+                    <div class="info-value">
+                        {{ user.email }}
+                    </div>
+
+
+                    <div class="info-label">
+                        Gender
+                    </div>
+
+                    <div class="info-value">
+                        {{ profile.gender }}
+                    </div>
+
+
+                    <div class="info-label">
+                        Address
+                    </div>
+
+                    <div class="info-value">
+                        {{ profile.address }}
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Right Content -->
+
+        <div class="col-lg-8">
+
+
+            <!-- Student Information -->
+
+            <div class="info-card mb-4">
+
+                <h4 class="mb-4">
+                    Student Information
+                </h4>
+
+                <div class="row">
+
+                    <div class="col-md-4">
+
+                        <div class="info-label">
+                            Student ID
+                        </div>
+
+                        <div class="info-value">
+                            {{ student.student_id }}
+                        </div>
+
+                    </div>
+
+
+                    <div class="col-md-4">
+
+                        <div class="info-label">
+                            Course ID
+                        </div>
+
+                        <div class="info-value">
+                            {{ student.course_id }}
+                        </div>
+
+                    </div>
+
+
+                    <div class="col-md-4">
+
+                        <div class="info-label">
+                            Session ID
+                        </div>
+
+                        <div class="info-value">
+                            {{ student.session_id }}
+                        </div>
+
+                    </div>
+
+
+                    <div class="col-12">
+
+                        <div class="info-label">
+                            Enrollment Details
+                        </div>
+
+                        <div class="info-value">
+                            {{ student.enrollment_details }}
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Leave Balance -->
+
+            <h4 class="mb-3">
+                Leave Balance
+            </h4>
+
+            <div class="row g-3 mb-4">
+
+
+                <div class="col-md-4">
+
+                    <div class="balance-card total">
+
+                        <p class="mb-1">
+                            Total Leave
+                        </p>
+
+                        <div class="balance-number">
+                            {{ total_leave_days }}
+                        </div>
+
+                        <small>
+                            Days
+                        </small>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-md-4">
+
+                    <div class="balance-card approved">
+
+                        <p class="mb-1">
+                            Approved
+                        </p>
+
+                        <div class="balance-number">
+                            {{ approved_days }}
+                        </div>
+
+                        <small>
+                            Days Used
+                        </small>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-md-4">
+
+                    <div class="balance-card remaining">
+
+                        <p class="mb-1">
+                            Remaining
+                        </p>
+
+                        <div class="balance-number">
+                            {{ remaining_leave_days }}
+                        </div>
+
+                        <small>
+                            Days Available
+                        </small>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Actions -->
+
+            <div class="leave-card">
+
+                <h4 class="mb-4">
+                    Leave Management
+                </h4>
+
+                <div class="row g-3">
+
+
+                    <div class="col-md-6">
+
+                        <a
+                            href="/apply-leave/"
+                            class="btn btn-purple action-btn w-100">
+
+                            Apply for Leave
+
+                        </a>
+
+                    </div>
+
+
+                    <div class="col-md-6">
+
+                        <a
+                            href="/my-leaves/"
+                            class="btn btn-outline-primary action-btn w-100">
+
+                            My Leave Requests
+
+                        </a>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>
